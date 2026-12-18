@@ -1,8 +1,15 @@
-
 import streamlit as st
+import os
 import uuid
 import tempfile
 from pathlib import Path
+
+# Load Streamlit Cloud secrets into environment variables
+if "OPENAI_API_KEY" in st.secrets:
+    os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+
+if "TAVILY_API_KEY" in st.secrets:
+    os.environ["TAVILY_API_KEY"] = st.secrets["TAVILY_API_KEY"]
 
 from agent import chef_agent
 from audio import transcribe_audio
